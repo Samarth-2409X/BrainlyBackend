@@ -1,26 +1,28 @@
 import mongoose from "mongoose";
+import "dotenv/config";
+export declare function connectDB(): Promise<void>;
 export declare const UserModel: mongoose.Model<{
-    password?: string | null;
-    username?: string | null;
+    username: string;
+    password: string;
 }, {}, {}, {}, mongoose.Document<unknown, {}, {
-    password?: string | null;
-    username?: string | null;
+    username: string;
+    password: string;
 }, {}, mongoose.DefaultSchemaOptions> & {
-    password?: string | null;
-    username?: string | null;
+    username: string;
+    password: string;
 } & {
     _id: mongoose.Types.ObjectId;
 } & {
     __v: number;
 }, mongoose.Schema<any, mongoose.Model<any, any, any, any, any, any>, {}, {}, {}, {}, mongoose.DefaultSchemaOptions, {
-    password?: string | null;
-    username?: string | null;
+    username: string;
+    password: string;
 }, mongoose.Document<unknown, {}, mongoose.FlatRecord<{
-    password?: string | null;
-    username?: string | null;
+    username: string;
+    password: string;
 }>, {}, mongoose.ResolveSchemaOptions<mongoose.DefaultSchemaOptions>> & mongoose.FlatRecord<{
-    password?: string | null;
-    username?: string | null;
+    username: string;
+    password: string;
 }> & {
     _id: mongoose.Types.ObjectId;
 } & {

@@ -1,10 +1,25 @@
 import mongoose, { model, Schema } from "mongoose";
-import dotenv from "dotenv";
-dotenv.config();
-mongoose.connect(process.env.MONGO_URL);
+import "dotenv/config";
+let connectionPromise = null;
+export async function connectDB() {
+    if (mongoose.connection.readyState === 1) {
+        return;
+    }
+    const mongoUrl = process.env.MONGO_URL;
+    if (!mongoUrl) {
+        throw new Error("MONGO_URL environment variable is not set");
+    }
+    if (!connectionPromise) {
+        connectionPromise = mongoose.connect(mongoUrl).catch((err) => {
+            connectionPromise = null;
+            throw err;
+        });
+    }
+    await connectionPromise;
+}
 const UserSchema = new Schema({
-    username: { type: String, unique: true },
-    password: String
+    username: { type: String, unique: true, required: true },
+    password: { type: String, required: true }
 });
 export const UserModel = model("User", UserSchema);
 const ContentSchema = new Schema({
